@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import "../components/pixel/pixel.css";
 import { buildScene } from "../components/pixel/pixelScene.js";
+import { TET_ROOM, goatSvg } from "../components/pixel/tetRoom.js";
 import PixelDialog from "../components/pixel/PixelDialog.jsx";
 import WishPanel from "../components/pixel/WishPanel.jsx";
 import { useWishSocks } from "../hooks/useWishes.js";
@@ -79,6 +80,7 @@ export default function PixelHomePage({
 
   return (
     <div className="px92">
+      <div className="px92-bg" aria-hidden="true" dangerouslySetInnerHTML={{ __html: TET_ROOM }} />
       <div className="px92-snow" aria-hidden="true" />
       <div className="px92-w">
         <header className="px92-hd">
@@ -97,6 +99,7 @@ export default function PixelHomePage({
 
         <div className="px92-stage">
           <div className="px92-mon">
+          <div className="px92-biter mon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: goatSvg(["#f3ead8"], 1.35, true) }} />
           <div className="px92-room" ref={roomRef}>
             <div dangerouslySetInnerHTML={{
               __html: `<svg viewBox="0 0 ${scene.W} ${scene.H}" role="img" aria-label="Tiệm 92 KA MÊ RA với ba màn hình xanh">${scene.svg}</svg>`,
@@ -115,7 +118,7 @@ export default function PixelHomePage({
             {(scene.socks || []).filter((k) => wishSocks?.[k.id]).map((k) => (
               <button
                 key={`sock${k.id}`} type="button" className="px92-hit"
-                aria-label={`Tất điều ước màu ${k.name}`} title="Gửi điều ước"
+                aria-label={`Bao lì xì điều ước màu ${k.name}`} title="Gửi điều ước"
                 onClick={() => setWishSock(k)}
                 style={{
                   left: `${((k.x - 2) / scene.W) * 100}%`, top: `${(46 / scene.H) * 100}%`,
@@ -124,9 +127,11 @@ export default function PixelHomePage({
               />
             ))}
           </div>
-        <div className="px92-chin"><span className="logo">92 KA MÊ RA</span><span className="ver">v2.0/abc2z</span><span className="slots"><i /><i /></span><span className="led" /></div>
+        <div className="px92-chin"><span className="logo">92 KA MÊ RA</span><span className="ver">v2.1/abc2z</span><span className="slots"><i /><i /></span><span className="led" /></div>
           </div>
         </div>
+        <div className="px92-kbw">
+        <div className="px92-biter kbd" aria-hidden="true" dangerouslySetInnerHTML={{ __html: goatSvg(["#c98b5a"], 1.2, true) }} />
         <nav className="px92-kb" aria-label="Chức năng">
           {KB.map((row, i) => (
             <div className="row" key={i}>
@@ -140,6 +145,7 @@ export default function PixelHomePage({
             </div>
           ))}
         </nav>
+        </div>
       </div>
 
       {panel && (
