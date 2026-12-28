@@ -168,7 +168,7 @@ export default function BookingDone({
   if (pixel) {
     const showTel = info.phone || (siteContent.phone || "").replace(/\s/g, "");
     const hasZalo = siteContent.zaloLink || (siteContent.zalo || "").replace(/\s/g, "");
-    const confetti = ["#e8352f", "#ffd23f", "#2f6bff", "#ff8fb1", "#2e8b57", "#bcd0ff"];
+    const confetti = ["#e8352f", "#d4ad55", "#8e1b1b", "#c9a24b", "#2e8b57", "#ecdcb0"];
     const doCopy = () => {
       copyFn().then((ok) => {
         setCopied(ok ? "ok" : "fail");
@@ -193,13 +193,13 @@ export default function BookingDone({
         ))}
 
         <svg className="pxd-cam" viewBox="0 0 40 32" role="img" aria-label="Máy ảnh">
-          <rect x="3" y="12" width="34" height="17" fill="#14181f" />
-          <rect x="15" y="7" width="10" height="6" fill="#14181f" />
-          <rect x="5" y="9" width="5" height="3" fill="#14181f" />
-          <rect x="5" y="14" width="4" height="2" fill="#ff8fb1" />
-          <rect x="13" y="15" width="14" height="12" fill="#2f6bff" />
+          <rect x="3" y="12" width="34" height="17" fill="#24140f" />
+          <rect x="15" y="7" width="10" height="6" fill="#24140f" />
+          <rect x="5" y="9" width="5" height="3" fill="#24140f" />
+          <rect x="5" y="14" width="4" height="2" fill="#c9a24b" />
+          <rect x="13" y="15" width="14" height="12" fill="#8e1b1b" />
           <rect x="15" y="17" width="10" height="8" fill="#1c46b8" />
-          <rect x="17" y="19" width="4" height="4" fill="#bcd0ff" />
+          <rect x="17" y="19" width="4" height="4" fill="#ecdcb0" />
           <rect className="pxd-rec" x="30" y="14" width="4" height="3" fill="#ff2d2d" />
           <rect x="3" y="27" width="34" height="2" fill="#2b3340" />
           <rect x="16" y="4" width="8" height="3" fill="#e8352f" />
@@ -372,7 +372,7 @@ export default function BookingDone({
           <div style={{ color: MUT, fontSize: 9, letterSpacing: 2, marginBottom: 8, fontFamily: "system-ui,sans-serif" }}>
             QUÉT QR ĐỂ LIÊN HỆ
           </div>
-          <div style={{ background: "#fff", borderRadius: 14, padding: 8, display: "inline-block", boxShadow: `0 0 30px ${G}22` }}>
+          <div style={{ background: "#f8f1e1", borderRadius: 14, padding: 8, display: "inline-block", boxShadow: `0 0 30px ${G}22` }}>
             <img src={siteContent.zaloQR} alt="Zalo QR" style={{ width: 160, height: 160, objectFit: "contain", display: "block" }} />
           </div>
         </div>
