@@ -467,10 +467,10 @@ function CaGridMode({ pickDate, setPickDate, pickHour, setPickHour, numDays, set
         {/* Legend */}
         <div style={{ display: "flex", gap: 12, marginTop: 10, flexWrap: "wrap", paddingLeft: 2 }}>
           {[
-            ["#bcd0ff", "#14181f", "Còn trống"],
-            ["#fde68a", "#14181f", "Còn ít"],
-            ["#e5484d", "#14181f", "Kín (hết máy)"],
-            ["#2f6bff", "#14181f", "Đang chọn"],
+            ["#ecdcb0", "#24140f", "Còn trống"],
+            ["#fde68a", "#24140f", "Còn ít"],
+            ["#e5484d", "#24140f", "Kín (hết máy)"],
+            ["#8e1b1b", "#24140f", "Đang chọn"],
           ].map(([bg, bd, lbl]) => (
             <div key={lbl} style={{ display: "flex", alignItems: "center", gap: 4 }}>
               <div style={{ width: 10, height: 10, borderRadius: 3, background: bg, border: `1px solid ${bd}` }} />
