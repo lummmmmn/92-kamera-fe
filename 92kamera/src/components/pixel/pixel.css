@@ -547,3 +547,36 @@ html.px92-lock body { margin: 0; }
 .px92 .px92-key.d.y { background: #c9a24b; color: #24140f; }
 .px92 .px92-key.d.g { background: #1f4d42; color: #e8cc85; }
 .px92 .px92-key.p:hover { background: #5e0f12; }
+
+/* ═══ CÂN TỈ LỆ MÀN HÌNH ↔ BÀN PHÍM ═══ */
+@media (min-width: 561px) {
+  .px92-mon .px92-room { width: min(860px, calc(100vw - 80px), calc((100vh - 395px) * 1.7778)); }
+  @supports (width: 1cqw) { .px92-mon .px92-room { width: min(860px, calc(100cqw - 40px), calc((100cqh - 84px) * 1.7778)); } }
+  .px92-kbw { width: min(100%, 940px, max(620px, calc((100vh - 395px) * 1.92 + 30px))); }
+}
+@media (max-width: 560px) {
+  @supports (width: 1cqw) { .px92-mon .px92-room { width: min(calc(100cqw - 30px), calc((100cqh - 82px) * 1.7778)); } }
+  .px92-kbw .px92-kb { width: calc(100% - 6px); margin-left: 0; }
+  .px92-kbw { align-self: stretch; width: 100%; }
+}
+
+/* ═══ ĐIỆN THOẠI: giữ nguyên thứ tự phím, chỉ tô màu theo bảng màu bản web ═══ */
+@media (max-width: 560px) {
+  /* đỏ son: Thiết bị, Liên hệ */
+  .px92 .px92-kb .row:nth-child(1) button:nth-of-type(1),
+  .px92 .px92-kb .row:nth-child(2) button:nth-of-type(4) { background: #8e1b1b; color: #f3e2b3; }
+  /* xanh ngọc: Phụ kiện, Tra đơn */
+  .px92 .px92-kb .row:nth-child(1) button:nth-of-type(3),
+  .px92 .px92-kb .row:nth-child(2) button:nth-of-type(2) { background: #1f4d42; color: #e8cc85; }
+  /* vàng đồng: Giao nhận, Ảnh khách */
+  .px92 .px92-kb .row:nth-child(1) button:nth-of-type(4),
+  .px92 .px92-kb .row:nth-child(2) button:nth-of-type(1) { background: #c9a24b; color: #24140f; }
+  /* be: Lộ trình */
+  .px92 .px92-kb .row:nth-child(2) button:nth-of-type(5) { background: #d9ccb0; color: #24140f; }
+}
+
+/* màn cảm ứng: chạm xong phím không bị kẹt màu hover */
+@media (hover: none) {
+  .px92 .px92-key:hover { background: #f8f1e1; color: #24140f; }
+  .px92 .px92-key:hover small { color: #9a7b3f; }
+}
