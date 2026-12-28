@@ -7,21 +7,21 @@ import { STEPS as PROCESS_STEPS } from "../home/ProcessSection.jsx";
 import { ROADMAP_PHASES } from "../home/RoadmapSection.jsx";
 
 /* ── Ảnh giữ chỗ bằng pixel khi máy/phụ kiện chưa có ảnh thật ── */
-const BG = ["#bcd0ff", "#ff8fb1", "#9fe0b4", "#ffd23f"];
+const BG = ["#ecdcb0", "#c9a24b", "#bcd3b5", "#d4ad55"];
 function PixelCam({ seed = 0 }) {
   const k = Math.abs(Number(seed) || 0) % BG.length;
   return (
     <svg viewBox="0 0 40 30" role="img" aria-label="Ảnh minh hoạ" preserveAspectRatio="xMidYMid meet">
       <rect width="40" height="30" fill={BG[k]} />
-      <rect x="4" y="27" width="32" height="1" fill="#14181f" />
-      <rect x="3" y="10" width="34" height="16" fill="#14181f" />
-      <rect x="15" y="5" width="10" height="6" fill="#14181f" />
-      <rect x="5" y="7" width="5" height="3" fill="#14181f" />
-      <rect x="13" y="10" width="14" height="14" fill="#14181f" />
-      <rect x="14" y="11" width="12" height="12" fill="#2f6bff" />
-      <rect x="17" y="14" width="6" height="6" fill="#bcd0ff" />
-      <rect x="19" y="16" width="2" height="2" fill="#14181f" />
-      <rect x="31" y="12" width="3" height="2" fill="#ff8fb1" />
+      <rect x="4" y="27" width="32" height="1" fill="#24140f" />
+      <rect x="3" y="10" width="34" height="16" fill="#24140f" />
+      <rect x="15" y="5" width="10" height="6" fill="#24140f" />
+      <rect x="5" y="7" width="5" height="3" fill="#24140f" />
+      <rect x="13" y="10" width="14" height="14" fill="#24140f" />
+      <rect x="14" y="11" width="12" height="12" fill="#8e1b1b" />
+      <rect x="17" y="14" width="6" height="6" fill="#ecdcb0" />
+      <rect x="19" y="16" width="2" height="2" fill="#24140f" />
+      <rect x="31" y="12" width="3" height="2" fill="#c9a24b" />
     </svg>
   );
 }
