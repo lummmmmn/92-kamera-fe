@@ -12,15 +12,17 @@
 .pxi svg, .pxs svg { display: block; shape-rendering: crispEdges; }
 
 /* ───────── INTRO ───────── */
+/* Bảng màu theo trang chủ (pixel.css): nâu gỗ, đỏ đô, vàng đồng, kem. Chỉ áp cho intro. */
+.pxi { --wall: #f3e2b3; --ink: #24140f; --bl: #8e1b1b; --lt: #ecdcb0; --pk: #c9a24b; }
 .pxi { z-index: 2000; cursor: pointer; background: var(--ink) radial-gradient(rgba(255,255,255,.07) 1.5px, transparent 1.6px) 0 0 / 16px 16px; }
-.pxi-cam { width: 132px; border: 4px solid var(--wall); background: var(--pk); box-shadow: 6px 6px 0 var(--bl); animation: pxi-bob 1s steps(2) infinite; }
+.pxi-cam { width: 132px; border: 4px solid var(--wall); background: var(--bl); box-shadow: 6px 6px 0 var(--pk); animation: pxi-bob 1s steps(2) infinite; }
 @keyframes pxi-bob { 50% { transform: translateY(-6px); } }
 .pxi-logo { display: flex; align-items: stretch; gap: clamp(10px, 3vw, 20px); padding: clamp(8px, 2vw, 14px) 0; }
 .pxi-br { width: clamp(16px, 4.5vw, 30px); border: clamp(4px, 1vw, 6px) solid var(--wall); }
 .pxi-br.l { border-right: 0; }
 .pxi-br.r { border-left: 0; }
 .pxi-tw { --fs: clamp(44px, 12vw, 88px); position: relative; padding: 0 calc(var(--fs) * .3) 0 0; }
-.pxi h1 { font: 400 var(--fs) / .9 var(--px); color: var(--wall); margin: 0; text-shadow: 4px 4px 0 var(--pk); min-height: 1em; white-space: nowrap; }
+.pxi h1 { font: 400 var(--fs) / .9 var(--px); color: var(--wall); margin: 0; text-shadow: 4px 4px 0 var(--bl); min-height: 1em; white-space: nowrap; }
 .pxi h1.t::after { content: ""; display: inline-block; width: .38em; height: .72em; background: var(--wall); margin-left: 6px; animation: pxi-blink .6s steps(1) infinite; }
 .pxi-rec {
   position: absolute; top: calc(var(--fs) * .1); right: calc(var(--fs) * .02);
@@ -31,11 +33,25 @@
 @keyframes pxi-blink { 50% { opacity: 0; } }
 .pxi-sub { font: 400 clamp(20px, 4.6vw, 26px) / 1.2 var(--px); color: var(--lt); margin: 0; }
 .pxi-load { display: flex; gap: 4px; padding: 5px; border: 4px solid var(--wall); background: var(--ink); }
-.pxi-load i { width: clamp(14px, 4vw, 20px); height: 20px; background: #2a3140; }
-.pxi-load i.f { background: var(--lt); }
-.pxi-load i.f:nth-child(3n) { background: var(--pk); }
+.pxi-load i { width: clamp(14px, 4vw, 20px); height: 20px; background: #4a3226; }
+.pxi-load i.f { background: var(--pk); }
+.pxi-load i.f:nth-child(3n) { background: var(--bl); }
 .pxi-st { font: 400 24px/1 var(--px); color: var(--wall); min-height: 1em; }
 .pxi-skip { position: absolute; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); font: 400 18px/1 var(--px); color: var(--lt); opacity: .6; margin: 0; }
+.pxi .pxi-tet { position: absolute; top: env(safe-area-inset-top, 0px); width: min(44vw, 260px); z-index: -1; pointer-events: none; animation: pxi-sway 2.4s steps(2) infinite; }
+.pxi-tet.l { left: 0; transform-origin: 0 0; }
+.pxi-tet.r { right: 0; scale: -1 1; }
+@keyframes pxi-sway { 50% { rotate: 2deg; } }
+.pxi-petal { position: absolute; top: 8%; width: 9px; height: 9px; z-index: -1; pointer-events: none; opacity: 0; clip-path: polygon(33% 0, 100% 0, 100% 66%, 66% 100%, 0 100%, 0 33%); animation: pxi-roi linear infinite; }
+.pxi-petal.dao { background: #ff8fb1; }
+.pxi-petal.mai { background: #ffd23f; }
+@keyframes pxi-roi {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0); }
+  10% { opacity: 1; }
+  50% { transform: translate(var(--dx), 40vh) rotate(180deg); }
+  85% { opacity: .9; }
+  100% { opacity: 0; transform: translate(calc(var(--dx) * .4), 82vh) rotate(360deg); }
+}
 .pxi-flash { position: absolute; inset: 0; background: #fff; pointer-events: none; animation: pxi-fl .45s steps(4) forwards; }
 @keyframes pxi-fl { 0% { opacity: .95; } 100% { opacity: 0; } }
 
