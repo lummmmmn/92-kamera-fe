@@ -30,7 +30,7 @@ export default function WishPanel({ sock, onClose }) {
   if (done) {
     return (
       <div className="px-wish-ok">
-        <b>Đã nhét vào tất rồi nha!</b>
+        <b>Đã nhét vào bao lì xì rồi nha!</b>
         <p>Cảm ơn bro, tiệm sẽ đọc điều ước của bạn.</p>
         <button type="button" className="px-pb p lg" onClick={onClose}>ĐÓNG</button>
       </div>
@@ -40,7 +40,7 @@ export default function WishPanel({ sock, onClose }) {
   return (
     <form className="px-wish" onSubmit={submit}>
       <p>
-        Viết điều ước rồi bỏ vào chiếc tất {sock.name} nha. <b>Hoàn toàn ẩn danh</b> như hòm thư góp ý —
+        Viết điều ước rồi bỏ vào bao lì xì {sock.name} nha. <b>Hoàn toàn ẩn danh</b> như hòm thư góp ý —
         chỉ khi bạn để lại số điện thoại thì tiệm mới liên hệ lại được.
       </p>
       <label>
